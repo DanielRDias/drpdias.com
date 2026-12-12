@@ -15,11 +15,13 @@ python -m http.server 8080 -d site
 
 Open http://localhost:8080.
 
-## Deploy (Cloudflare Pages)
+## Deploy (Cloudflare Workers, static assets)
 
-1. Cloudflare dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git** → select `DanielRDias/drpdias.com`.
-2. Build settings: framework preset **None**, build command empty, build output directory `site`.
-3. After the first deploy: project → **Custom domains** → add `drpdias.com`, then `www.drpdias.com`. Cloudflare creates the DNS records because the zone is already on Cloudflare.
+[wrangler.jsonc](wrangler.jsonc) serves `site/` and attaches the custom domains `drpdias.com` and `www.drpdias.com`.
+
+1. Cloudflare dashboard → **Workers & Pages** → **Create application** → **Import a repository** → `DanielRDias/drpdias.com`.
+2. Project name `drpdias-com`, build command empty, deploy command `npx wrangler deploy`, preview builds off.
+3. If `drpdias.com` or `www` already have DNS records, delete them first; the deploy creates the custom-domain records.
 4. Redirect `www` to the apex: **Rules** → **Redirect Rules** → template "Redirect from WWW to root".
 5. Email: **Email** → **Email Routing** → forward `hello@drpdias.com` to your personal inbox.
 
