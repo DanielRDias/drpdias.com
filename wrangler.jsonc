@@ -3,7 +3,8 @@
   "name": "drpdias-com",
   "compatibility_date": "2026-12-01",
   "assets": {
-    "directory": "./site"
+    "directory": "./site",
+    "not_found_handling": "404-page"
   },
   "routes": [
     { "pattern": "drpdias.com", "custom_domain": true },

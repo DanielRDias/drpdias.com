@@ -15,6 +15,14 @@ python -m http.server 8080 -d site
 
 Open http://localhost:8080.
 
+## CV
+
+[site/cv.html](site/cv.html) is the source of the CV. After editing it, regenerate the PDF while the preview server runs:
+
+```powershell
+& "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless=new --no-pdf-header-footer --print-to-pdf="$PWD\site\daniel-dias-cv.pdf" http://localhost:8080/cv.html
+```
+
 ## Deploy (Cloudflare Workers, static assets)
 
 [wrangler.jsonc](wrangler.jsonc) serves `site/` and attaches the custom domains `drpdias.com` and `www.drpdias.com`.

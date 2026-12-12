@@ -22,7 +22,7 @@ qr_pos = [card.x - 4.5 - qr_size, (card.y - qr_size) / 2];
 font = "Liberation Sans:style=Bold";
 name = "Daniel Dias";
 title_1 = "Product Owner";
-title_2 = "Data & Cloud Platforms";
+title_2 = "Multi-cloud Data Platforms";
 url = "drpdias.com";
 
 module rounded_rect(size, r) {
@@ -42,7 +42,7 @@ module artwork() {
   translate([margin, 37]) text(name, size = 5.5, font = font);
   translate([margin, 32.5]) square([12, 0.9]);
   translate([margin, 25]) text(title_1, size = 3.2, font = font);
-  translate([margin, 20]) text(title_2, size = 2.8, font = font);
+  translate([margin, 20]) text(title_2, size = 2.6, font = font);
   translate([margin, 8]) text(url, size = 3.8, font = font);
   qr_code();
 }
