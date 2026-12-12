@@ -6,7 +6,7 @@ body {
   margin: 0;
   background: #e8edf0;
   color: var(--ink);
-  font: 10pt/1.45 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  font: 9.8pt/1.4 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
 }
 
 a { color: inherit; text-decoration: none; }
@@ -25,7 +25,7 @@ h1 { font-size: 26pt; line-height: 1.05; letter-spacing: -.5px; margin: 0; }
 .title { margin: 4px 0 6px; font-size: 12pt; font-weight: 600; color: var(--accent); }
 .contact { margin: 0; color: var(--muted); font-size: 9pt; }
 
-section { margin-top: 13px; }
+section { margin-top: 11px; }
 h2 {
   margin: 0 0 6px;
   font-size: 9.5pt;
@@ -40,7 +40,7 @@ ul { margin: 0; padding-left: 15px; }
 li { margin: 2px 0; }
 li::marker { color: var(--accent); }
 
-.job { margin-top: 9px; break-inside: avoid; }
+.job { margin-top: 8px; break-inside: avoid; }
 .job-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
 .job h3 { margin: 0; font-size: 10.5pt; }
 .job-head span { flex: none; font-size: 9pt; font-weight: 600; color: var(--muted); }

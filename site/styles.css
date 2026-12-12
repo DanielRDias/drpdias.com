@@ -116,6 +116,11 @@ section { scroll-margin-top: 70px; }
 .band { background: var(--band); }
 .band, .ai, #skills { padding-top: 72px; padding-bottom: 72px; }
 h2 { font-size: 34px; letter-spacing: -.8px; line-height: 1.15; margin: 0 0 8px; }
+h2.sub { margin-top: 56px; }
+.legal { max-width: 760px; padding-top: 56px; padding-bottom: 56px; }
+.legal h1 { font-size: clamp(36px, 6vw, 52px); letter-spacing: -1px; }
+.legal h2 { font-size: 22px; letter-spacing: 0; margin-top: 32px; }
+.legal p, .legal li { color: var(--muted); }
 .section-lead { color: var(--muted); margin: 0 0 28px; }
 
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
