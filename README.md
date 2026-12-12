@@ -1,0 +1,43 @@
+# drpdias.com
+
+Personal professional website of Daniel Dias, plus the 3D-printable business card that links to it.
+
+```
+site/   static website (deployed as is, no build step)
+card/   OpenSCAD business card with QR code
+```
+
+## Preview locally
+
+```powershell
+python -m http.server 8080 -d site
+```
+
+Open http://localhost:8080.
+
+## Deploy (Cloudflare Pages)
+
+1. Cloudflare dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git** → select `DanielRDias/drpdias.com`.
+2. Build settings: framework preset **None**, build command empty, build output directory `site`.
+3. After the first deploy: project → **Custom domains** → add `drpdias.com`, then `www.drpdias.com`. Cloudflare creates the DNS records because the zone is already on Cloudflare.
+4. Redirect `www` to the apex: **Rules** → **Redirect Rules** → template "Redirect from WWW to root".
+5. Email: **Email** → **Email Routing** → forward `hello@drpdias.com` to your personal inbox.
+
+Every push to `main` redeploys. Security headers are in [site/_headers](site/_headers).
+
+## Business card
+
+1. Install [OpenSCAD](https://openscad.org/downloads.html) (includes the Liberation Sans font).
+2. Optional, only if the URL changes: `pip install segno pypng` and `python card/make_qr.py`.
+3. Export both parts:
+
+   ```powershell
+   openscad -D 'part="base"' -o card-base.stl card/business-card.scad
+   openscad -D 'part="top"'  -o card-top.stl  card/business-card.scad
+   ```
+
+4. In the slicer, load both STLs as **one object with two parts**: base in white, top in black.
+   - `style = "raised"` (default): single nozzle; add a filament change at 1.2 mm.
+   - `style = "inlay"`: flush and smooth, printed face down on a textured plate; needs multi-material.
+
+Scan the printed QR code with a phone before printing a batch.
