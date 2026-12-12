@@ -131,7 +131,7 @@ h2 { font-size: 34px; letter-spacing: -.8px; line-height: 1.15; margin: 0 0 8px;
 .card ul { margin: 14px 0 0; padding-left: 18px; font-size: 15px; }
 .card li { margin: 6px 0; }
 .card li::marker { color: var(--accent); }
-.card .when, .dates {
+.dates {
   font-size: 12px;
   font-weight: 700;
   letter-spacing: .6px;
