@@ -23,6 +23,8 @@ Open http://localhost:8080.
 & "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless=new --no-pdf-header-footer --print-to-pdf="$PWD\site\daniel-dias-cv.pdf" http://localhost:8080/cv.html
 ```
 
+[daniel-dias-cv-ats.pdf](daniel-dias-cv-ats.pdf) is a separate ATS-optimized resume for job portals. It is kept outside `site/`, so it is not published.
+
 ## Deploy (Cloudflare Workers, static assets)
 
 [wrangler.jsonc](wrangler.jsonc) serves `site/` and attaches the custom domains `drpdias.com` and `www.drpdias.com`.
